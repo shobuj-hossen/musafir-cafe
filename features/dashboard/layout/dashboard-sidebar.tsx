@@ -8,7 +8,7 @@ import { DashboardLogo } from "./dashboard-logo"
 import RestaurantLocations from "./restaurant-locations"
 import { DashboardInitialData } from "./types"
 
-import { LayoutDashboard, MapPin, ShoppingCart } from "lucide-react"
+import { LayoutDashboard, MapPin, ShoppingCart, Utensils } from "lucide-react"
 
 import { LucideIcon } from "lucide-react"
 import { DashboardSidebarMenu } from "./dashboard-sidebar-menu"
@@ -41,6 +41,12 @@ export const sidebarData: SidebarData = {
           hidden: false,
         },
         {
+          title: "Menus",
+          url: "/dashboard/menus",
+          icon: Utensils,
+          hidden: false,
+        },
+        {
           title: "Orders",
           url: "/dashboard/orders",
           icon: ShoppingCart,
@@ -51,7 +57,7 @@ export const sidebarData: SidebarData = {
     {
       title: "Settings",
       url: "#",
-      hidden: false,
+      hidden: true,
       items: [
         {
           title: "Manage Location",

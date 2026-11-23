@@ -23,7 +23,7 @@ async function Dashboard(props: LayoutProps<"/">) {
 
       <SidebarInset>
         <DashboardHeader data={data} />
-        <div className="p-4">{props.children}</div>
+        <div className="px-4 pb-10">{props.children}</div>
       </SidebarInset>
     </SidebarProvider>
   )
