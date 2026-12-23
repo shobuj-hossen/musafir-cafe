@@ -4,9 +4,9 @@ import { DashboardInitialData } from "./types"
 
 export function DashboardHeader({ data }: { data: DashboardInitialData }) {
   return (
-    <header className="flex h-18 items-center justify-between p-2">
+    <header className="flex h-16 items-center justify-between border-b px-2">
       <HeaderPageTitle />
-      <div className="self-end">
+      <div>
         <NavUser data={data} />
       </div>
     </header>

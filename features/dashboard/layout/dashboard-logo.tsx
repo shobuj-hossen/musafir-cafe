@@ -1,17 +1,17 @@
 "use client"
-import logo from "@/public/dashboard-logo.png"
+import logo from "@/public/icon-logo.png"
 import Image from "next/image"
 
 export function DashboardLogo() {
   return (
-    <div>
+    <div className="flex items-center justify-start gap-3">
       <Image
         loading="eager"
-        style={{ width: "100%", height: "auto" }}
+        style={{ width: "80px", height: "auto" }}
         src={logo}
         alt="Logo"
-        className="bg-white/90 drop-shadow-xs drop-shadow-primary/20"
       />
+      <div>Musafir Cafe</div>
     </div>
   )
 }

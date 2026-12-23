@@ -1,12 +1,32 @@
-import React from "react"
+import { Suspense } from "react"
+import { ErrorBoundary } from "react-error-boundary"
+import { getCategories, getMenuItems } from "../queries"
+import { SelectableCategories } from "../components/selectable-categories"
 
+import { MenuList } from "../components/menu-list"
 export default function MenusPage() {
   return (
-    <div>
-      Lorem ipsum dolor sit amet, consectetur adipisicing elit. Deserunt maiores
-      iste obcaecati numquam sunt cumque recusandae, aperiam nostrum nobis ea
-      voluptas blanditiis delectus minus repudiandae veritatis non soluta
-      officiis natus?
+    <div className="space-y-2">
+      <ErrorBoundary fallback={<div>Error</div>}>
+        <Suspense fallback={<div>Loading...</div>}>
+          <Categories />
+        </Suspense>
+      </ErrorBoundary>
+
+      <ErrorBoundary fallback={<div>Error</div>}>
+        <Suspense fallback={<div>Loading...</div>}>
+          <Menues />
+        </Suspense>
+      </ErrorBoundary>
     </div>
   )
+}
+
+async function Categories() {
+  const categories = await getCategories()
+  return <SelectableCategories categories={categories} />
+}
+async function Menues() {
+  const items = await getMenuItems()
+  return <MenuList items={items} />
 }

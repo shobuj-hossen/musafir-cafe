@@ -86,7 +86,12 @@ export const relations = defineRelations(schema, (r) => ({
       to: r.organizations.id,
     }),
 
-    items: r.many.menuItems(),
+    menuItems: r.many.menuItems({
+      from: r.menuCategories.id.through(
+        r.menuCategoriesTomenuItems.menuCategoryId
+      ),
+      to: r.menuItems.id.through(r.menuCategoriesTomenuItems.menuItemId),
+    }),
   },
 
   // ----------------------------------
@@ -99,12 +104,7 @@ export const relations = defineRelations(schema, (r) => ({
       to: r.organizations.id,
     }),
 
-    category: r.one.menuCategories({
-      from: r.menuItems.categoryId,
-      to: r.menuCategories.id,
-    }),
-
-    orderItems: r.many.orderItems(),
+    menuCategories: r.many.menuCategories(),
   },
 
   // ----------------------------------

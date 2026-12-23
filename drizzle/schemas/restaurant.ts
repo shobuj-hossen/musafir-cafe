@@ -9,8 +9,10 @@ import {
   timestamp,
   index,
   uniqueIndex,
+  primaryKey,
 } from "drizzle-orm/pg-core"
 import { organizations, users } from "./auth"
+import { createdAt, id, updatedAt } from "../helpers"
 
 // ----------------------------------
 // ENUMS
@@ -51,7 +53,7 @@ export const paymentStatusEnum = pgEnum("payment_status", [
 export const menuCategories = pgTable(
   "menu_categories",
   {
-    id: uuid("id").defaultRandom().primaryKey(),
+    id,
 
     organizationId: text("organization_id")
       .notNull()
@@ -60,25 +62,12 @@ export const menuCategories = pgTable(
     name: varchar("name", { length: 100 }).notNull(),
     description: text("description"),
 
-    sortOrder: integer("sort_order").notNull().default(0),
-
     isActive: boolean("is_active").notNull().default(true),
 
-    createdAt: timestamp("created_at", { withTimezone: true })
-      .notNull()
-      .defaultNow(),
-
-    updatedAt: timestamp("updated_at", { withTimezone: true })
-      .notNull()
-      .defaultNow(),
+    createdAt,
+    updatedAt,
   },
-  (table) => [
-    index("menu_categories_org_idx").on(table.organizationId),
-    uniqueIndex("menu_categories_org_name_idx").on(
-      table.organizationId,
-      table.name
-    ),
-  ]
+  (table) => [index("menu_categories_org_idx").on(table.organizationId)]
 )
 
 // ----------------------------------
@@ -88,37 +77,39 @@ export const menuCategories = pgTable(
 export const menuItems = pgTable(
   "menu_items",
   {
-    id: uuid("id").defaultRandom().primaryKey(),
+    id,
 
-    organizationId: uuid("organization_id")
+    organizationId: text("organization_id")
       .notNull()
       .references(() => organizations.id, { onDelete: "cascade" }),
 
-    categoryId: uuid("category_id")
-      .notNull()
-      .references(() => menuCategories.id, { onDelete: "restrict" }),
-
     name: varchar("name", { length: 150 }).notNull(),
     description: text("description"),
-
     price: integer("price").notNull(),
 
     image: text("image"),
 
     isAvailable: boolean("is_available").notNull().default(true),
-
-    createdAt: timestamp("created_at", { withTimezone: true })
-      .notNull()
-      .defaultNow(),
-
-    updatedAt: timestamp("updated_at", { withTimezone: true })
-      .notNull()
-      .defaultNow(),
+    createdAt,
+    updatedAt,
   },
-  (table) => [
-    index("menu_items_org_idx").on(table.organizationId),
-    index("menu_items_category_idx").on(table.categoryId),
-  ]
+  (table) => [index("menu_items_org_idx").on(table.organizationId)]
+)
+// ----------------------------------
+// MENU CATEGORIES TO MENU ITEMS
+// ----------------------------------
+
+export const menuCategoriesTomenuItems = pgTable(
+  "menu_categories_to_menu_items",
+  {
+    menuCategoryId: uuid("menu_category_id")
+      .notNull()
+      .references(() => menuCategories.id),
+    menuItemId: uuid("menu_item_id")
+      .notNull()
+      .references(() => menuItems.id),
+  },
+  (table) => [primaryKey({ columns: [table.menuCategoryId, table.menuItemId] })]
 )
 
 // ----------------------------------
@@ -128,9 +119,9 @@ export const menuItems = pgTable(
 export const restaurantTables = pgTable(
   "restaurant_tables",
   {
-    id: uuid("id").defaultRandom().primaryKey(),
+    id,
 
-    organizationId: uuid("organization_id")
+    organizationId: text("organization_id")
       .notNull()
       .references(() => organizations.id, { onDelete: "cascade" }),
 
@@ -143,9 +134,7 @@ export const restaurantTables = pgTable(
 
     isActive: boolean("is_active").notNull().default(true),
 
-    createdAt: timestamp("created_at", { withTimezone: true })
-      .notNull()
-      .defaultNow(),
+    createdAt,
   },
   (table) => [index("restaurant_tables_org_idx").on(table.organizationId)]
 )
@@ -157,9 +146,9 @@ export const restaurantTables = pgTable(
 export const orders = pgTable(
   "orders",
   {
-    id: uuid("id").defaultRandom().primaryKey(),
+    id,
 
-    organizationId: uuid("organization_id")
+    organizationId: text("organization_id")
       .notNull()
       .references(() => organizations.id, { onDelete: "cascade" }),
 
@@ -168,7 +157,7 @@ export const orders = pgTable(
       .references(() => restaurantTables.id, { onDelete: "restrict" }),
 
     // Null for guest QR orders
-    createdById: uuid("created_by_id").references(() => users.id, {
+    createdById: text("created_by_id").references(() => users.id, {
       onDelete: "set null",
     }),
 
@@ -188,15 +177,9 @@ export const orders = pgTable(
 
     notes: text("notes"),
 
-    createdAt: timestamp("created_at", { withTimezone: true })
-      .notNull()
-      .defaultNow(),
-
-    updatedAt: timestamp("updated_at", { withTimezone: true })
-      .notNull()
-      .defaultNow(),
-
     completedAt: timestamp("completed_at", { withTimezone: true }),
+    createdAt,
+    updatedAt,
   },
   (table) => [
     index("orders_org_idx").on(table.organizationId),
@@ -216,7 +199,7 @@ export const orders = pgTable(
 export const orderItems = pgTable(
   "order_items",
   {
-    id: uuid("id").defaultRandom().primaryKey(),
+    id,
 
     orderId: uuid("order_id")
       .notNull()
@@ -238,13 +221,8 @@ export const orderItems = pgTable(
 
     notes: text("notes"),
 
-    createdAt: timestamp("created_at", { withTimezone: true })
-      .notNull()
-      .defaultNow(),
-
-    updatedAt: timestamp("updated_at", { withTimezone: true })
-      .notNull()
-      .defaultNow(),
+    createdAt,
+    updatedAt,
   },
   (table) => [
     index("order_items_order_idx").on(table.orderId),
@@ -259,13 +237,13 @@ export const orderItems = pgTable(
 export const payments = pgTable(
   "payments",
   {
-    id: uuid("id").defaultRandom().primaryKey(),
+    id,
 
     orderId: uuid("order_id")
       .notNull()
       .references(() => orders.id, { onDelete: "restrict" }),
 
-    receivedById: uuid("received_by_id").references(() => users.id, {
+    receivedById: text("received_by_id").references(() => users.id, {
       onDelete: "set null",
     }),
 
@@ -277,9 +255,7 @@ export const payments = pgTable(
 
     reference: varchar("reference", { length: 150 }),
 
-    createdAt: timestamp("created_at", { withTimezone: true })
-      .notNull()
-      .defaultNow(),
+    createdAt,
   },
   (table) => [index("payments_order_idx").on(table.orderId)]
 )

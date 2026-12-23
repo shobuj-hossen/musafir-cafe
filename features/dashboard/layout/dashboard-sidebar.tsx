@@ -8,7 +8,14 @@ import { DashboardLogo } from "./dashboard-logo"
 import RestaurantLocations from "./restaurant-locations"
 import { DashboardInitialData } from "./types"
 
-import { LayoutDashboard, MapPin, ShoppingCart, Utensils } from "lucide-react"
+import {
+  LayoutDashboard,
+  LayoutList,
+  MapPin,
+  Plus,
+  ShoppingCart,
+  Utensils,
+} from "lucide-react"
 
 import { LucideIcon } from "lucide-react"
 import { DashboardSidebarMenu } from "./dashboard-sidebar-menu"
@@ -40,12 +47,36 @@ export const sidebarData: SidebarData = {
           icon: LayoutDashboard,
           hidden: false,
         },
+      ],
+    },
+    {
+      title: "Pos",
+      url: "#",
+      items: [
         {
           title: "Menus",
           url: "/dashboard/menus",
           icon: Utensils,
           hidden: false,
         },
+        {
+          title: "Add Menu",
+          url: "/dashboard/menus/add",
+          hidden: false,
+          icon: Plus,
+        },
+        {
+          title: "Categories",
+          url: "/dashboard/menus/categories",
+          hidden: false,
+          icon: LayoutList,
+        },
+      ],
+    },
+    {
+      title: "Manage",
+      url: "#",
+      items: [
         {
           title: "Orders",
           url: "/dashboard/orders",
@@ -54,6 +85,7 @@ export const sidebarData: SidebarData = {
         },
       ],
     },
+
     {
       title: "Settings",
       url: "#",
