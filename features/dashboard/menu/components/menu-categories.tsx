@@ -20,17 +20,22 @@ import {
   CardSectionHeader,
   CardSectionTitle,
 } from "../../ui/card-section"
+import { MenuDataType } from "../types"
 
-export function MenuCategories() {
+export function MenuCategories({
+  categories,
+}: {
+  categories: MenuDataType["categories"]
+}) {
   return (
     <CardSection>
-      <CardSectionHeader>
+      <CardSectionHeader className="hidden xl:block">
         <CardSectionTitle>Categories & Organization</CardSectionTitle>
       </CardSectionHeader>
       <CardSectionContent>
         <Card>
           <CardHeader>
-            <CardTitle>Categories (8)</CardTitle>
+            <CardTitle>Categories ({categories.length})</CardTitle>
             <CardAction>
               <Button>
                 <Plus /> New Category
@@ -47,11 +52,13 @@ export function MenuCategories() {
             </InputGroup>
 
             <div className="space-y-4">
-              {Array.from({ length: 6 }).map((_, i) => (
+              {categories.map((category, i) => (
                 <Card key={i}>
                   <CardHeader>
-                    <CardTitle>Title Here</CardTitle>
-                    <CardDescription>12 items . items linked</CardDescription>
+                    <CardTitle>{category.name}</CardTitle>
+                    <CardDescription>
+                      12 items . items linked {category.id}
+                    </CardDescription>
                     <CardAction>
                       <Badge variant={"checked"}>
                         <CheckCircle2 /> Active

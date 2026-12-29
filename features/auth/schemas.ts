@@ -28,7 +28,7 @@ export const signupSchema = z.object({
 })
 
 // Export the inferred TypeScript type
-export type SignupSchema = z.infer<typeof signupSchema>
+export type SignupSchemaType = z.infer<typeof signupSchema>
 
 export const signinSchema = z.object({
   email: z
@@ -42,4 +42,4 @@ export const signinSchema = z.object({
 })
 
 // Export the inferred TypeScript type
-export type SigninSchema = z.infer<typeof signinSchema>
+export type SigninSchemaType = z.infer<typeof signinSchema>

@@ -13,17 +13,18 @@ import {
   CardSectionHeader,
   CardSectionTitle,
 } from "../../ui/card-section"
+import { MenuDataType } from "../types"
 
-export function MenuItems() {
+export function MenuItems({ items }: { items: MenuDataType["items"] }) {
   return (
     <CardSection>
-      <CardSectionHeader>
+      <CardSectionHeader className="hidden xl:block">
         <CardSectionTitle>Menu Management</CardSectionTitle>
       </CardSectionHeader>
       <CardSectionContent>
         <Card>
           <CardHeader>
-            <CardTitle>All Menu Items (42)</CardTitle>
+            <CardTitle>All Menu Items ({items.length})</CardTitle>
             <CardAction>
               <Button>
                 <Plus /> Add Menu Item
@@ -31,7 +32,11 @@ export function MenuItems() {
             </CardAction>
           </CardHeader>
 
-          <CardContent>fsdfasdf</CardContent>
+          <CardContent>
+            {items.map((item) => (
+              <div key={item.id}>{item.name}</div>
+            ))}
+          </CardContent>
         </Card>
       </CardSectionContent>
     </CardSection>

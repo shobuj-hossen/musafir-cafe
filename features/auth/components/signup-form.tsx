@@ -13,12 +13,10 @@ import {
 import { Field, FieldGroup } from "@/components/ui/field"
 import { toast } from "@/components/ui/toast"
 import { authClient } from "@/lib/auth-client"
-import { signupSchema, SignupSchema } from "../schemas"
-import Image from "next/image"
-import { generateAvatarUrl } from "@/lib/generate-avatar"
+import { signupSchema, SignupSchemaType } from "../schemas"
 
 export function SignupForm() {
-  const defaultValues: SignupSchema = {
+  const defaultValues: SignupSchemaType = {
     name: "",
     email: "",
     password: "",
@@ -59,8 +57,6 @@ export function SignupForm() {
       <CardHeader>
         <CardTitle>Sign Up</CardTitle>
       </CardHeader>
-
-      <div></div>
       <CardContent>
         <form
           id="signup-form"

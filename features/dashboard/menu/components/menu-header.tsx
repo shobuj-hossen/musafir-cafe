@@ -6,6 +6,8 @@ import {
 } from "@/components/ui/input-group"
 import { Plus, Search } from "lucide-react"
 import { PageActions, PageHeader, PageHeading, PageTitle } from "../../ui/page"
+import { AddCategoryModal } from "./add-category-modal"
+import { AddMenuItemModal } from "./add-item-modal"
 
 export function MenuHeader() {
   return (
@@ -16,14 +18,19 @@ export function MenuHeader() {
 
       {/* Mobile Actions */}
       <PageActions className="lg:hidden">
-        <Button size="sm">
-          <Plus />
-          Category
-        </Button>
-        <Button size="sm">
-          <Plus />
-          Item
-        </Button>
+        <AddCategoryModal>
+          <Button size="sm">
+            <Plus />
+            Category
+          </Button>
+        </AddCategoryModal>
+
+        <AddMenuItemModal categories={[]}>
+          <Button size="sm">
+            <Plus />
+            Item
+          </Button>
+        </AddMenuItemModal>
       </PageActions>
       <InputGroup className="col-span-2 lg:hidden">
         <InputGroupAddon>
@@ -44,10 +51,12 @@ export function MenuHeader() {
           <Plus />
           Add Item
         </Button>
-        <Button>
-          <Plus />
-          Add Category
-        </Button>
+        <AddCategoryModal>
+          <Button>
+            <Plus />
+            Add Category
+          </Button>
+        </AddCategoryModal>
       </PageActions>
     </PageHeader>
   )
