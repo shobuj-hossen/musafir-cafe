@@ -31,49 +31,7 @@ import Image from "next/image"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { LocationsDropdown } from "../restaurant-locations/components/locations-dropdown"
-
-export interface NavItem {
-  title: string
-  url: string
-  icon: LucideIcon
-  isActive?: boolean
-  hidden?: boolean
-  items?: Omit<NavItem, "icon">[]
-}
-
-export const navMain: NavItem[] = [
-  {
-    title: "Dashboard",
-    url: "/dashboard",
-    icon: LayoutDashboard,
-    isActive: true,
-  },
-  {
-    title: "Orders",
-    url: "/dashboard/orders",
-    icon: ShoppingBag,
-  },
-  {
-    title: "Menu & Categories",
-    url: "/dashboard/menu",
-    icon: UtensilsCrossed,
-  },
-  {
-    title: "Table Management",
-    url: "/dashboard/tables",
-    icon: Armchair,
-  },
-  {
-    title: "Staff & Roles",
-    url: "/dashboard/staff",
-    icon: Users,
-  },
-  {
-    title: "Settings",
-    url: "/dashboard/settings",
-    icon: Settings,
-  },
-]
+import { navMain } from "./nav-items"
 
 export function DashboardSidebar({
   context,
