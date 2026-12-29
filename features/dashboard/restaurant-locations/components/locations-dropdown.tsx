@@ -168,7 +168,7 @@ export function LocationsDropdown({
 
             <DropdownMenuGroup>
               <DropdownMenuItem
-                onClick={() => router.push("/dashboard/manage-location")}
+              // onClick={() => router.push("/dashboard/manage-location")}
               >
                 <Settings2 className="size-4 text-muted-foreground" />
                 Manage location

@@ -1,4 +1,4 @@
-import ManageLocationPage from "@/features/dashboard/manage-location/pages/manage-location-page"
+import ManageLocationPage from "@/features/dashboard/restaurant-locations/pages/manage-location-page"
 import React from "react"
 
 export default function page() {

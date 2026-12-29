@@ -1,6 +1,6 @@
 "use client"
 
-import { BadgeCheck, Bell, CreditCard, LogOut, Sparkles } from "lucide-react"
+import { BadgeCheck, Bell, LogOut } from "lucide-react"
 
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import {
@@ -16,8 +16,13 @@ import {
   SidebarMenu,
   SidebarMenuButton,
   SidebarMenuItem,
-  useSidebar,
 } from "@/components/ui/sidebar"
+
+import { authClient } from "@/lib/auth-client"
+import { Loader2 } from "lucide-react"
+import { useRouter } from "next/navigation"
+import { useTransition } from "react"
+import { toast } from "@/components/ui/toast"
 
 export function NavUser({
   user,
@@ -26,6 +31,7 @@ export function NavUser({
     name: string
     email: string
     avatar: string
+    role: string
   }
 }) {
   return (
@@ -44,7 +50,7 @@ export function NavUser({
                 </Avatar>
                 <div className="grid flex-1 text-left text-sm leading-tight">
                   <span className="w-full font-medium">{user.name}</span>
-                  <span className="truncate text-xs">{user.email}</span>
+                  <span className="truncate text-xs">({user.role})</span>
                 </div>
               </SidebarMenuButton>
             }
@@ -69,36 +75,59 @@ export function NavUser({
                 </div>
               </DropdownMenuLabel>
               <DropdownMenuSeparator />
-              <DropdownMenuGroup>
-                <DropdownMenuItem>
-                  <Sparkles />
-                  Upgrade to Pro
-                </DropdownMenuItem>
-              </DropdownMenuGroup>
-              <DropdownMenuSeparator />
+
               <DropdownMenuGroup>
                 <DropdownMenuItem>
                   <BadgeCheck />
                   Account
                 </DropdownMenuItem>
-                <DropdownMenuItem>
-                  <CreditCard />
-                  Billing
-                </DropdownMenuItem>
+
                 <DropdownMenuItem>
                   <Bell />
                   Notifications
                 </DropdownMenuItem>
               </DropdownMenuGroup>
               <DropdownMenuSeparator />
-              <DropdownMenuItem>
-                <LogOut />
-                Log out
-              </DropdownMenuItem>
+              <LogoutMenuItem />
             </DropdownMenuGroup>
           </DropdownMenuContent>
         </DropdownMenu>
       </SidebarMenuItem>
     </SidebarMenu>
+  )
+}
+
+export function LogoutMenuItem() {
+  const router = useRouter()
+  const [isPending, startTransition] = useTransition()
+
+  function handleLogout() {
+    if (isPending) return
+
+    startTransition(async () => {
+      await authClient.signOut({
+        fetchOptions: {
+          onSuccess: () => {
+            toast.add({ title: "Logged out" })
+            router.replace("/login")
+            router.refresh()
+          },
+          onError: (ctx) => {
+            toast.add({ title: ctx.error.message || "Failed to log out" })
+          },
+        },
+      })
+    })
+  }
+
+  return (
+    <DropdownMenuItem
+      onClick={handleLogout}
+      disabled={isPending}
+      closeOnClick={false}
+    >
+      {isPending ? <Loader2 className="animate-spin" /> : <LogOut />}
+      {isPending ? "Logging out..." : "Log out"}
+    </DropdownMenuItem>
   )
 }

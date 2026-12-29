@@ -29,10 +29,6 @@ async function Dashboard(props: LayoutProps<"/">) {
   }
 
   return (
-    // <div className="flex bg-blue-500">
-    //   <div>Lorem ipsum dolor sit amet, consectetur adipisi</div>
-    //   <div className="flex-1 bg-red-300">this is</div>
-    // </div>
     <SidebarProvider>
       <DashboardSidebar context={context} organizations={organizations} />
       <main className="flex-1">

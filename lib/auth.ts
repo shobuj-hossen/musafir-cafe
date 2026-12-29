@@ -15,9 +15,12 @@ export const auth = betterAuth({
   }),
   emailAndPassword: {
     enabled: true,
+    sendResetPassword: async ({ url }) => {
+      console.log("reset=>", url)
+    },
   },
   emailVerification: {
-    sendVerificationEmail: async ({ token, url, user }) => {
+    sendVerificationEmail: async ({ url }) => {
       console.log("s=>", url)
     },
     sendOnSignUp: true,

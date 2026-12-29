@@ -129,6 +129,7 @@ export function DashboardSidebar({
             name: context.user.name,
             avatar: context.user.image || "",
             email: context.user.email,
+            role: context.member.role,
           }}
         />
       </SidebarFooter>

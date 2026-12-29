@@ -31,7 +31,7 @@ export function SignupForm() {
     onSubmit: async ({ value }) => {
       const res = await authClient.signUp.email({
         ...value,
-        callbackURL: "/dashboard/overviews",
+        callbackURL: "/onboarding",
       })
 
       if (res.data) {
@@ -104,7 +104,7 @@ export function SignupForm() {
                   form="signup-form"
                   type="submit"
                 >
-                  {isPending ? "Creating account..." : "Create Account"}
+                  {isPending ? "Creating Account..." : "Create Account"}
                 </Button>
               </Field>
             )}

@@ -13,10 +13,10 @@ import {
 import { Field, FieldGroup } from "@/components/ui/field"
 import { toast } from "@/components/ui/toast"
 import { authClient } from "@/lib/auth-client"
-import { SigninSchema, signinSchema } from "../schemas"
+import { SigninSchemaType, signinSchema } from "../schemas"
 
 export function SigninForm() {
-  const defaultValues: SigninSchema = {
+  const defaultValues: SigninSchemaType = {
     email: "",
     password: "",
   }
@@ -30,7 +30,7 @@ export function SigninForm() {
     onSubmit: async ({ value }) => {
       const res = await authClient.signIn.email({
         ...value,
-        callbackURL: "/dashboard/overviews",
+        callbackURL: "/dashboard",
       })
 
       if (res.data) {
@@ -111,16 +111,6 @@ export function SigninForm() {
             )}
           </form.Subscribe>
         </form.AppForm>
-
-        <p className="text-sm text-muted-foreground">
-          Don't have an account?{" "}
-          <Link
-            href="/signup"
-            className="font-medium text-primary hover:underline"
-          >
-            Create account
-          </Link>
-        </p>
       </CardFooter>
     </Card>
   )

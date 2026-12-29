@@ -43,3 +43,24 @@ export const signinSchema = z.object({
 
 // Export the inferred TypeScript type
 export type SigninSchemaType = z.infer<typeof signinSchema>
+
+// Add to the bottom of your existing schemas file
+export const forgotPasswordSchema = z.object({
+  email: signinSchema.shape.email,
+})
+
+export type ForgotPasswordSchemaType = z.infer<typeof forgotPasswordSchema>
+
+export const resetPasswordSchema = z
+  .object({
+    newPassword: signupSchema.shape.password,
+    confirmPassword: z
+      .string()
+      .min(1, { message: "Please confirm your password." }),
+  })
+  .refine((data) => data.newPassword === data.confirmPassword, {
+    message: "Passwords do not match.",
+    path: ["confirmPassword"],
+  })
+
+export type ResetPasswordSchemaType = z.infer<typeof resetPasswordSchema>

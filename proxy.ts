@@ -23,7 +23,7 @@ export default async function proxy(request: NextRequest) {
     return NextResponse.redirect(new URL("/signin", request.url))
   }
   if (session && isAuthRoute) {
-    return NextResponse.redirect(new URL("/dashboard/overviews", request.url))
+    return NextResponse.redirect(new URL("/dashboard", request.url))
   }
 
   return NextResponse.next()

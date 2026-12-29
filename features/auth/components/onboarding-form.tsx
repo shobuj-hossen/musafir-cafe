@@ -100,7 +100,7 @@ export function OnboardingForm() {
         description: `${name} has been successfully added.`,
       })
 
-      router.push("/dashboard/overviews")
+      router.push("/dashboard")
     },
   })
 

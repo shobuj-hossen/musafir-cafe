@@ -25,10 +25,12 @@ export const getAuthContext = cache(async () => {
 
   const [activeOrganization, member] = await Promise.all([
     auth.api.getOrganization({ headers: session.parsedHeaders }),
-    auth.api.getActiveMemberRole({ headers: session.parsedHeaders }),
+    auth.api
+      .getActiveMemberRole({ headers: session.parsedHeaders })
+      .catch(() => null),
   ])
 
-  if (!activeOrganization) {
+  if (!activeOrganization || !member) {
     redirect("/")
   }
 
