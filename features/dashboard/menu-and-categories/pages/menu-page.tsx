@@ -8,17 +8,15 @@ import { getMenuData } from "../queries"
 export default function MenuPage() {
   return (
     <Page>
-      <PageContent>
-        <ErrorBoundary
-          fallback={
-            <p role="alert">Couldn't load the menu. Refresh to try again.</p>
-          }
-        >
-          <Suspense fallback={<Skeleton className="h-96 w-full" />}>
-            <Menu />
-          </Suspense>
-        </ErrorBoundary>
-      </PageContent>
+      <ErrorBoundary
+        fallback={
+          <p role="alert">Couldn't load the menu. Refresh to try again.</p>
+        }
+      >
+        <Suspense fallback={<Skeleton className="h-96 w-full bg-red-500" />}>
+          <Menu />
+        </Suspense>
+      </ErrorBoundary>
     </Page>
   )
 }

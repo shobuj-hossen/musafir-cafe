@@ -43,9 +43,7 @@ async function Dashboard({ children }: LayoutProps<"/">) {
             role: context.member.role,
           }}
         />
-        <div className="flex-1 pb-[calc(5rem+env(safe-area-inset-bottom))] md:pb-4">
-          {children}
-        </div>
+        <div className="flex-1">{children}</div>
         <MobileBottomNav />
       </SidebarInset>
     </SidebarProvider>

@@ -3,7 +3,7 @@
 import { and, eq, inArray } from "drizzle-orm"
 import { revalidatePath } from "next/cache"
 import { z } from "zod"
-import { db } from "@/drizzle/db"
+import { db, txDB } from "@/drizzle/db"
 import {
   menuCategories,
   menuCategoriesTomenuItems as links,
@@ -11,6 +11,7 @@ import {
 } from "@/drizzle/schema"
 import { getAuthContext } from "@/lib/auth-helpers"
 import * as s from "./schemas"
+import { uploadToCloudinary } from "@/lib/cloudinary/upload"
 
 async function orgId() {
   const context = await getAuthContext()
@@ -27,6 +28,7 @@ const ownCategory = (id: string, org: string) =>
     eq(menuCategories.id, z.uuid().parse(id)),
     eq(menuCategories.organizationId, org)
   )
+
 const ownItem = (id: string, org: string) =>
   and(eq(menuItems.id, z.uuid().parse(id)), eq(menuItems.organizationId, org))
 
@@ -77,10 +79,15 @@ export async function addMenuItem(value: s.MenuItemSchemaType) {
   const organizationId = await orgId()
   const { categoryIds, ...data } = s.menuItemSchema.parse(value)
   await assertOwnCategories(categoryIds, organizationId)
-  await db.transaction(async (tx) => {
+
+  const image = data.image
+    ? await uploadToCloudinary(data.image, { folder: "course_banner" })
+    : null
+
+  await txDB.transaction(async (tx) => {
     const [item] = await tx
       .insert(menuItems)
-      .values({ ...data, organizationId })
+      .values({ ...data, image, organizationId })
       .returning({ id: menuItems.id })
     await tx.insert(links).values(toLinks(item.id, categoryIds))
   })
@@ -91,16 +98,18 @@ export async function updateMenuItem(id: string, value: s.MenuItemSchemaType) {
   const org = await orgId()
   const { categoryIds, ...data } = s.menuItemSchema.parse(value)
   await assertOwnCategories(categoryIds, org)
-  await db.transaction(async (tx) => {
+
+  await txDB.transaction(async (tx) => {
     const [item] = await tx
       .update(menuItems)
-      .set({ ...data, description: data.description ?? null })
+      .set({ ...data, image: null, description: data.description ?? null })
       .where(ownItem(id, org))
       .returning({ id: menuItems.id })
     if (!item) throw new Error("Item not found")
     await tx.delete(links).where(eq(links.menuItemId, item.id))
     await tx.insert(links).values(toLinks(item.id, categoryIds))
   })
+
   return done("Item updated")
 }
 

@@ -75,7 +75,7 @@ function SidebarSkeleton() {
 
 function HeaderSkeleton() {
   return (
-    <header className="sticky top-0 z-30 border-b bg-background pt-[env(safe-area-inset-top)]">
+    <header className="sticky top-0 z-30 bg-background pt-[env(safe-area-inset-top)]">
       {/* Mobile */}
       <div className="flex h-16 items-center gap-2 px-3 md:hidden">
         <Skeleton className="size-9" />

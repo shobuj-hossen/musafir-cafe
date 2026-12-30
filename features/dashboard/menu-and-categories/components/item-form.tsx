@@ -13,7 +13,7 @@ import { addMenuItem, updateMenuItem } from "../actions"
 import { menuItemSchema, type MenuItemSchemaType } from "../schemas"
 import type { Category, MenuItem } from "../types"
 import { CategoryChecklist } from "./category-checklist"
-import { runAction, SubmitButton } from "./form-modal"
+import { runAction, SubmitButton } from "../../ui/form-modal"
 import { ImageDropzone } from "./image-dropzone"
 
 export function ItemForm({
@@ -29,7 +29,7 @@ export function ItemForm({
     name: item?.name ?? "",
     description: item?.description ?? "",
     price: item?.price ?? 0,
-    image: item?.image ?? "",
+    image: null,
     isAvailable: item?.isAvailable ?? true,
     categoryIds: item?.categoryIds ?? [],
   }
@@ -51,7 +51,15 @@ export function ItemForm({
       }}
     >
       <FieldGroup>
-        <ImageDropzone />
+        <form.AppField
+          name="image"
+          children={(f) => (
+            <f.FileField
+              label="Image"
+              placeholder="Enter your menu item image"
+            />
+          )}
+        />
         <form.AppField
           name="name"
           children={(f) => (
@@ -68,7 +76,7 @@ export function ItemForm({
           name="price"
           children={(f) => (
             <Field>
-              <FieldLabel htmlFor="price">Price ($)</FieldLabel>
+              <FieldLabel htmlFor="price">Price (BDT)</FieldLabel>
               <Input
                 id="price"
                 type="number"
@@ -99,18 +107,10 @@ export function ItemForm({
             </Field>
           )}
         />
+
         <form.AppField
           name="isAvailable"
-          children={(f) => (
-            <Field orientation="horizontal">
-              <Switch
-                id="isAvailable"
-                checked={f.state.value}
-                onCheckedChange={f.handleChange}
-              />
-              <FieldLabel htmlFor="isAvailable">Available</FieldLabel>
-            </Field>
-          )}
+          children={(f) => <f.SwitchField label="Is Available" />}
         />
         <form.Subscribe selector={(s) => s.isSubmitting}>
           {(pending) => (

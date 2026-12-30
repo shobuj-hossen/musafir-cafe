@@ -10,9 +10,11 @@ import {
   index,
   uniqueIndex,
   primaryKey,
+  jsonb,
 } from "drizzle-orm/pg-core"
 import { organizations, users } from "./auth"
 import { createdAt, id, updatedAt } from "../helpers"
+import { UploadedFileType } from "@/lib/cloudinary/config"
 
 // ----------------------------------
 // ENUMS
@@ -87,7 +89,7 @@ export const menuItems = pgTable(
     description: text("description"),
     price: integer("price").notNull(),
 
-    image: text("image"),
+    image: jsonb().$type<UploadedFileType>(),
 
     isAvailable: boolean("is_available").notNull().default(true),
     createdAt,

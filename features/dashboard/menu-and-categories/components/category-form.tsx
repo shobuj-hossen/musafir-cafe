@@ -5,7 +5,7 @@ import { FieldGroup, Field, FieldLabel } from "@/components/ui/field"
 import { Switch } from "@/components/ui/switch"
 import { addCategory, updateCategory } from "../actions"
 
-import { runAction, SubmitButton } from "./form-modal"
+import { runAction, SubmitButton } from "../../ui/form-modal"
 import { Category } from "../types"
 import { menuCategorySchema, MenuCategorySchemaType } from "../schemas"
 
@@ -54,17 +54,9 @@ export function CategoryForm({
         />
         <form.AppField
           name="isActive"
-          children={(f) => (
-            <Field orientation="horizontal">
-              <Switch
-                id="isActive"
-                checked={f.state.value}
-                onCheckedChange={f.handleChange}
-              />
-              <FieldLabel htmlFor="isActive">Active</FieldLabel>
-            </Field>
-          )}
+          children={(f) => <f.SwitchField label="Active" />}
         />
+
         <form.Subscribe selector={(s) => s.isSubmitting}>
           {(pending) => (
             <SubmitButton pending={pending}>Save category</SubmitButton>

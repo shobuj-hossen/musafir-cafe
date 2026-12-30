@@ -15,7 +15,7 @@ export function DashboardHeader({
   user,
 }: DashboardHeaderProps) {
   return (
-    <header className="sticky top-0 z-30 border-b bg-background pt-[env(safe-area-inset-top)] lg:border-none">
+    <header className="sticky top-0 z-30 bg-background">
       {/* Mobile */}
       <div className="flex h-16 items-center gap-2 px-3 md:hidden">
         <HeaderMenuButton />

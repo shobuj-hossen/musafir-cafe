@@ -6,15 +6,17 @@ import { deleteCategory, deleteMenuItem, updateMenuItem } from "../actions"
 import type { MenuDataType, MenuItem, MenuModal } from "../types"
 import { CategoryChecklist } from "./category-checklist"
 import { CategoryForm } from "./category-form"
-import { FormModal, runAction, SubmitButton } from "./form-modal"
+import { FormModal, runAction, SubmitButton } from "../../ui/form-modal"
 import { ItemForm } from "./item-form"
 
 export function MenuModals({
   modal,
+  open,
   categories,
   onClose,
 }: {
   modal: MenuModal
+  open: boolean
   categories: MenuDataType["categories"]
   onClose: () => void
 }) {
@@ -22,15 +24,18 @@ export function MenuModals({
     case "category":
       return (
         <FormModal
+          open={open}
           title={modal.category ? "Edit category" : "New category"}
           onClose={onClose}
         >
           <CategoryForm category={modal.category} onDone={onClose} />
         </FormModal>
       )
+
     case "item":
       return (
         <FormModal
+          open={open}
           title={modal.item ? "Edit item" : "Add item"}
           onClose={onClose}
         >
@@ -41,9 +46,11 @@ export function MenuModals({
           />
         </FormModal>
       )
+
     case "links":
       return (
         <FormModal
+          open={open}
           title="Manage categories"
           description={modal.item.name}
           onClose={onClose}
@@ -55,17 +62,21 @@ export function MenuModals({
           />
         </FormModal>
       )
+
     case "delete-category":
       return (
         <DeleteModal
+          open={open}
           name={modal.category.name}
           action={() => deleteCategory(modal.category.id)}
           onClose={onClose}
         />
       )
+
     case "delete-item":
       return (
         <DeleteModal
+          open={open}
           name={modal.item.name}
           action={() => deleteMenuItem(modal.item.id)}
           onClose={onClose}
@@ -91,6 +102,7 @@ function LinksForm({
       className="space-y-4"
       onSubmit={(e) => {
         e.preventDefault()
+
         const value = {
           name: item.name,
           description: item.description ?? "",
@@ -99,6 +111,7 @@ function LinksForm({
           isAvailable: item.isAvailable,
           categoryIds: ids,
         }
+
         start(() => runAction(() => updateMenuItem(item.id, value), onDone))
       }}
     >
@@ -107,16 +120,19 @@ function LinksForm({
         value={ids}
         onChange={setIds}
       />
+
       <SubmitButton pending={pending}>Update links ({ids.length})</SubmitButton>
     </form>
   )
 }
 
 function DeleteModal({
+  open,
   name,
   action,
   onClose,
 }: {
+  open: boolean
   name: string
   action: () => Promise<{ message: string }>
   onClose: () => void
@@ -125,6 +141,7 @@ function DeleteModal({
 
   return (
     <FormModal
+      open={open}
       title={`Delete ${name}?`}
       description="This cannot be undone."
       onClose={onClose}
@@ -133,6 +150,7 @@ function DeleteModal({
         <Button variant="outline" onClick={onClose}>
           Cancel
         </Button>
+
         <Button
           variant="destructive"
           disabled={pending}

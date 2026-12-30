@@ -33,8 +33,7 @@ export function CategoryList({
               selected === c.id && "border-primary bg-primary/5"
             )}
           >
-            <button
-              type="button"
+            <div
               className="flex-1 text-left"
               onClick={() => onSelect(selected === c.id ? "" : c.id)}
             >
@@ -43,7 +42,7 @@ export function CategoryList({
                 {items.filter((i) => i.categoryIds.includes(c.id)).length} items
                 linked
               </span>
-            </button>
+            </div>
             <Badge variant="secondary">
               {c.isActive ? "Active" : "Hidden"}
             </Badge>
