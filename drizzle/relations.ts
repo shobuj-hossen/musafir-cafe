@@ -111,10 +111,27 @@ export const relations = defineRelations(schema, (r) => ({
   // RESTAURANT TABLES
   // ----------------------------------
 
+  restaurantTableAreas: {
+    organization: r.one.organizations({
+      from: r.restaurantTableAreas.organizationId,
+      to: r.organizations.id,
+    }),
+
+    tables: r.many.restaurantTables({
+      from: r.restaurantTableAreas.id,
+      to: r.restaurantTables.areaId,
+    }),
+  },
+
   restaurantTables: {
     organization: r.one.organizations({
       from: r.restaurantTables.organizationId,
       to: r.organizations.id,
+    }),
+
+    area: r.one.restaurantTableAreas({
+      from: r.restaurantTables.areaId,
+      to: r.restaurantTableAreas.id,
     }),
 
     orders: r.many.orders(),

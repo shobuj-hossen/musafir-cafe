@@ -117,30 +117,76 @@ export const menuCategoriesTomenuItems = pgTable(
 // ----------------------------------
 // RESTAURANT TABLES
 // ----------------------------------
+// ----------------------------------
+// RESTAURANT TABLE AREAS
+// ----------------------------------
 
-export const restaurantTables = pgTable(
-  "restaurant_tables",
+export const restaurantTableAreas = pgTable(
+  "restaurant_table_areas",
   {
     id,
 
     organizationId: text("organization_id")
       .notNull()
-      .references(() => organizations.id, { onDelete: "cascade" }),
+      .references(() => organizations.id, {
+        onDelete: "cascade",
+      }),
 
-    name: varchar("name", { length: 50 }).notNull(),
+    name: varchar("name", { length: 100 }).notNull(),
 
-    capacity: integer("capacity").notNull().default(4),
+    description: text("description"),
 
-    // Unique token embedded in the table QR code
-    qrToken: varchar("qr_token", { length: 100 }).notNull().unique(),
+    sortOrder: integer("sort_order").notNull().default(0),
 
     isActive: boolean("is_active").notNull().default(true),
 
     createdAt,
   },
-  (table) => [index("restaurant_tables_org_idx").on(table.organizationId)]
+  (table) => [
+    index("restaurant_table_areas_org_idx").on(table.organizationId),
+
+    uniqueIndex("restaurant_table_areas_org_name_uq").on(
+      table.organizationId,
+      table.name
+    ),
+  ]
 )
 
+export const tableShapeEnum = pgEnum("table_shape", [
+  "round",
+  "square",
+  "rectangle",
+])
+
+export const restaurantTables = pgTable(
+  "restaurant_tables",
+  {
+    id,
+    organizationId: text("organization_id")
+      .notNull()
+      .references(() => organizations.id, { onDelete: "cascade" }),
+    areaId: uuid("area_id")
+      .notNull()
+      .references(() => restaurantTableAreas.id, { onDelete: "cascade" }),
+
+    name: varchar("name", { length: 50 }).notNull(),
+    capacity: integer("capacity").notNull().default(4),
+    shape: tableShapeEnum("shape").notNull().default("square"),
+    qrToken: varchar("qr_token", { length: 100 }).notNull().unique(),
+    isActive: boolean("is_active").notNull().default(true),
+    position: integer("position"), // 0–29 cell in a 5-column grid
+
+    createdAt,
+  },
+  (table) => [
+    index("restaurant_tables_org_idx").on(table.organizationId),
+    uniqueIndex("restaurant_tables_area_name_uq").on(table.areaId, table.name),
+    uniqueIndex("restaurant_tables_area_position_uq").on(
+      table.areaId,
+      table.position
+    ),
+  ]
+)
 // ----------------------------------
 // ORDERS
 // ----------------------------------
