@@ -13,7 +13,7 @@ export default function MenuPage() {
           <p role="alert">Couldn't load the menu. Refresh to try again.</p>
         }
       >
-        <Suspense fallback={<Skeleton className="h-96 w-full bg-red-500" />}>
+        <Suspense fallback={<Skeleton className="h-96 w-full rounded-none" />}>
           <Menu />
         </Suspense>
       </ErrorBoundary>

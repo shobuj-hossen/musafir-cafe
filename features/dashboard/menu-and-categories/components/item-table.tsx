@@ -33,7 +33,7 @@ function Photo({ item }: { item: MenuItem }) {
     <Image
       height={56}
       width={56}
-      src={item.image}
+      src={""}
       alt="photo"
       className="size-14 shrink-0 rounded-lg object-cover"
     />

@@ -107,7 +107,7 @@ function LinksForm({
           name: item.name,
           description: item.description ?? "",
           price: item.price,
-          image: item.image ?? "",
+          image: null,
           isAvailable: item.isAvailable,
           categoryIds: ids,
         }

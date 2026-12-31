@@ -8,13 +8,11 @@ import {
   FieldLabel,
 } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
-import { Switch } from "@/components/ui/switch"
+import { runAction, SubmitButton } from "../../ui/form-modal"
 import { addMenuItem, updateMenuItem } from "../actions"
 import { menuItemSchema, type MenuItemSchemaType } from "../schemas"
 import type { Category, MenuItem } from "../types"
 import { CategoryChecklist } from "./category-checklist"
-import { runAction, SubmitButton } from "../../ui/form-modal"
-import { ImageDropzone } from "./image-dropzone"
 
 export function ItemForm({
   item,

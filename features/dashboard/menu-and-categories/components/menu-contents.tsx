@@ -1,22 +1,21 @@
 "use client"
 
-import { Plus, Search } from "lucide-react"
-import { useRef, useState } from "react"
 import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
-import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select"
-import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs"
-import { cn } from "cn"
-import type { MenuDataType, MenuModal } from "../types"
-import { CategoryList } from "./category-list"
-import { ItemTable } from "./item-table"
-import { MenuModals } from "./menu-modals"
 import {
   InputGroup,
   InputGroupAddon,
   InputGroupInput,
 } from "@/components/ui/input-group"
+import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select"
+import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs"
+import { cn } from "cn"
+import { Plus, Search } from "lucide-react"
+import { useRef, useState } from "react"
 import { PageContent, PageHeader, PageTitle } from "../../ui/page"
+import type { MenuDataType, MenuModal } from "../types"
+import { CategoryList } from "./category-list"
+import { ItemTable } from "./item-table"
+import { MenuModals } from "./menu-modals"
 
 export function MenuContents({
   menuData: { categories, items },
@@ -125,7 +124,7 @@ export function MenuContents({
             <h2 className="hidden font-semibold lg:block">
               All Items ({items.length})
             </h2>
-            <div className="space-y-4 rounded-2xl bg-background p-4 shadow-sm">
+            <div className="space-y-4 lg:rounded-2xl lg:bg-background lg:p-4 lg:shadow-sm">
               <div className="flex flex-wrap gap-2">
                 <NativeSelect
                   aria-label="Category"

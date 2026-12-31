@@ -21,7 +21,9 @@ export async function getMenuData() {
     categories,
     items: items.map((item) => ({
       ...item,
-      categoryIds: itemLinks.filter((l) => l.itemId === item.id).map((l) => l.categoryId),
+      categoryIds: itemLinks
+        .filter((l) => l.itemId === item.id)
+        .map((l) => l.categoryId),
     })),
   }
 }
